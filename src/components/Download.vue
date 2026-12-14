@@ -8,12 +8,12 @@ import { Mapping as mapping } from '@/assets/mapping.json';
 const saveDataStore = useSaveDataStore();
 const { data, filename } = storeToRefs(saveDataStore);
 
-function downloadSave() {
+async function downloadSave() {
   if (!data.value) return;
   saveDataStore.setCurrentTimeStamp();
   const obfuscatedJson = reverseMapKeys(data.value, mapping);
   const stringifiedJson = JSON.stringify(obfuscatedJson);
-  downloadFile(stringifiedJson, filename.value);
+  await downloadFile(stringifiedJson, filename.value);
 }
 </script>
 
